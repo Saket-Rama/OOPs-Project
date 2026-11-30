@@ -7,17 +7,17 @@ class User:
     def leave_chat_room(self):
         print("Left the Chat Room!")
 class Message:
-    def __init__(self,msg):
-        self.msg=msg
-    def message_the_bot(self):
-        print(f"{self.msg}")
-    def display_message(self):
-        print(self.msg)
+    def __init__(self,sender,content):
+        self.sender=sender
+        self.content=content
+        msg=sender+content
 class ChatRoom:
     def __init__(self,room_name):
         self.user_collection=[]
         self.messages_collection=[]
         self.room_name=room_name
+    def send_message(self):
+        self.messages_collection.append(self.msg)
     def join_user(self,user_name):
         self.user_collection.append(user_name)
         print(f"{user_name} joined {self.room_name}!")
