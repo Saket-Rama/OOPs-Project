@@ -5,9 +5,10 @@ class User:
         self.chatroom=None
     def join_chat_room(self,chatroom): 
         if self.chatroom==None:
+            self.chatroom=chatroom
             print(f"You have joined a {chatroom.room_name}!")
         else:
-            print(f"You have already joined the Chat Room!")
+            print(f"You have already joined the {self.chatroom.room_name}")
 
     def leave_chat_room(self):
         print("Left the Chat Room!")
@@ -30,8 +31,6 @@ class ChatRoom:
         self.user_collection.remove(user_name)
         print(f"{user_name} left the {self.room_name}!")
 
-c1=ChatRoom("ABC")
-c2=ChatRoom("ABC")
-c1.join_user("Saket")
-c2.join_user("Rama")
-c1.leave_user("Saket")
+c1=ChatRoom("A")
+u1=User("Saket",101)
+u1.join_chat_room(c1)
