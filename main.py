@@ -2,8 +2,13 @@ class User:
     def __init__(self,username,id):
         self.username=username
         self.id=id
-    def join_chat_room(self):
-        print("You have joined a Chat room!")
+        self.chatroom=None
+    def join_chat_room(self): 
+        if self.chatroom==None:
+            print("You have joined a Chat room!")
+        else:
+            print("You have already joined the Chat Room")
+
     def leave_chat_room(self):
         print("Left the Chat Room!")
 class Message:
