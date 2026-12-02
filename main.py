@@ -3,11 +3,11 @@ class User:
         self.username=username
         self.id=id
         self.chatroom=None
-    def join_chat_room(self): 
+    def join_chat_room(self,chatroom): 
         if self.chatroom==None:
-            print("You have joined a Chat room!")
+            print(f"You have joined a {chatroom.room_name}!")
         else:
-            print("You have already joined the Chat Room")
+            print(f"You have already joined the Chat Room!")
 
     def leave_chat_room(self):
         print("Left the Chat Room!")
