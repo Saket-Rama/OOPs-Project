@@ -11,7 +11,11 @@ class User:
             print(f"You have already joined the {self.chatroom.room_name}")
 
     def leave_chat_room(self):
-        print("Left the Chat Room!")
+        if self.chatroom==None:
+            print("You haven't joined any chatroom!")
+        else:
+            self.chatroom=None
+            print("Left the Chat Room!")
 class Message:
     def __init__(self,sender,content):
         self.sender=sender
@@ -32,5 +36,9 @@ class ChatRoom:
         print(f"{user_name} left the {self.room_name}!")
 
 c1=ChatRoom("A")
+c2=ChatRoom("B")
 u1=User("Saket",101)
 u1.join_chat_room(c1)
+u2=User("Saket",101)
+u1.join_chat_room(c2)
+u1.leave_chat_room()
