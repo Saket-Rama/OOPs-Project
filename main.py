@@ -29,6 +29,7 @@ class ChatRoom:
     def send_message(self):
         self.messages_collection.append(self.msg)
     def join_user(self,user_name):
+        user_name=User(self.username,self.id)
         self.user_collection.append(user_name)
         print(f"{user_name} joined {self.room_name}!")
     def leave_user(self,user_name):
