@@ -35,9 +35,13 @@ class ChatRoom:
         # room name 
         self.room_name=room_name
     # Sending messages
-    def send_message(self):
+    def send_message(self,user,message):
+        # checking if the user present in the room or not
+        if user not in self.user_collection:
+            print(f"{user} must join {self.room_name}")
+        else:
         # appending the messages to the message_collection
-        self.messages_collection.append(self.msg)
+            self.messages_collection.append()
     # Joining the user
     def join_user(self,user):
         # user's name is stored in a user collection list
