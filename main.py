@@ -1,21 +1,26 @@
 class User:
     def __init__(self,username,id):
+        # username and id is created when user gives input
         self.username=username
         self.id=id
+        # Their is no chatroom created so it is None
         self.chatroom=None
+    # In order to join the chatroom
     def join_chat_room(self,chatroom): 
         if self.chatroom==None:
             self.chatroom=chatroom
             print(f"You have joined a {chatroom.room_name}!")
         else:
             print(f"You have already joined the {self.chatroom.room_name}")
-
+    # Leaving the chatroom
     def leave_chat_room(self):
         if self.chatroom==None:
             print("You haven't joined any chatroom!")
         else:
             self.chatroom=None
             print("Left the Chat Room!")
+
+# Message Section
 class Message:
     def __init__(self,sender,content):
         self.sender=sender
@@ -23,15 +28,21 @@ class Message:
         msg=sender+content
 class ChatRoom:
     def __init__(self,room_name):
+        # list of users in the chatroom
         self.user_collection=[]
+        # list of messages in the chatroom
         self.messages_collection=[]
+        # room name 
         self.room_name=room_name
+    # Sending messages
     def send_message(self):
+        # appending the messages to the message_collection
         self.messages_collection.append(self.msg)
-    def join_user(self,user_name):
-        user_name=User(self.username,self.id)
-        self.user_collection.append(user_name)
-        print(f"{user_name} joined {self.room_name}!")
+    # Joining the user
+    def join_user(self,user):
+        # user's name is stored in a user collection list
+        self.user_collection.append(user)
+        print(f"{self.user} joined {self.room_name}!")
     def leave_user(self,user_name):
         self.user_collection.remove(user_name)
         print(f"{user_name} left the {self.room_name}!")
