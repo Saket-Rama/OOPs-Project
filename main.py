@@ -42,11 +42,17 @@ class ChatRoom:
     def join_user(self,user):
         # user's name is stored in a user collection list
         self.user_collection.append(user)
-        print(f"{self.user} joined {self.room_name}!")
-    def leave_user(self,user_name):
-        self.user_collection.remove(user_name)
-        print(f"{user_name} left the {self.room_name}!")
-
+        # here the user connects to the memory that was passed by the person
+        print(f"{user.username} joined {self.room_name}!")
+    def leave_user(self,user):
+        # checking whether the user is in the list
+        if user in self.user_collection:
+            self.user_collection.remove(user)
+            # He is present and leaves the room
+            print(f"{user.username} left the {self.room_name}!")
+        else:
+            # He is not present
+            print(f"{user.username} is not in {self.room_name}")
 c1=ChatRoom("A")
 c2=ChatRoom("B")
 u1=User("Saket",101)
