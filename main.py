@@ -40,7 +40,7 @@ class ChatRoom:
         if user not in self.user_collection:
             print(f"{user} must join {self.room_name}")
         else:
-        # appending the messages to the message_collection
+        # appending the messages 
             self.messages_collection.append()
     # Joining the user
     def join_user(self,user):
